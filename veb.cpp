@@ -39,7 +39,7 @@ VEB::~VEB() {
 //  Insercao interna (assume que x ainda NAO esta na estrutura)
 // ---------------------------------------------------------------------------
 static void insert_internal(VEB* V, uint32_t x) {
-    if (V->empty) {                          // no' vazio: x vira o unico elemento
+    if (V->empty) {                          // nó vazio: x vira o unico elemento
         V->min = V->max = x;
         V->empty = false;
         return;
@@ -83,7 +83,7 @@ bool veb_member(VEB* V, uint32_t x) {
 //  Remocao
 // ---------------------------------------------------------------------------
 static void remove_internal(VEB* V, uint32_t x) {
-    if (V->min == V->max) {                  // unico elemento -> no' fica vazio
+    if (V->min == V->max) {                  // unico elemento -> nó fica vazio
         V->empty = true;
         return;
     }
@@ -121,7 +121,7 @@ static void remove_internal(VEB* V, uint32_t x) {
 }
 
 void veb_remove(VEB* V, uint32_t x) {
-    if (veb_member(V, x))                     // so' remove se existir
+    if (veb_member(V, x))                     // só remove se existir
         remove_internal(V, x);
 }
 

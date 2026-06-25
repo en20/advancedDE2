@@ -9,7 +9,7 @@
 //      Probing" (ALENEX 2010 / SIAM J. Comput. 2012; resultado de 2004).
 //    - Siegel, "On Universal Classes of Extremely Random Constant-Time Hash
 //      Functions" (SIAM J. Comput. 2004) -- motivacao teorica de por que
-//      e' possivel ter alta independencia com consulta em tempo constante.
+//      é possivel ter alta independencia com consulta em tempo constante.
 //
 //  Ideia central (5-independencia):
 //    Pagh et al. provaram que o "linear probing" (enderecamento aberto com
@@ -20,11 +20,11 @@
 //
 //        h(x,y) = T0[x] XOR T1[y] XOR T2[(x + y) mod p]
 //
-//    onde a chave (de ate 16 bits) e' partida em dois caracteres de 8 bits
+//    onde a chave (de ate 16 bits) é partida em dois caracteres de 8 bits
 //    (x = byte alto, y = byte baixo), p = 257 e' primo (p > 2^8) e T0, T1, T2
-//    sao tabelas preenchidas com valores aleatorios. Como cada tabela e'
+//    sao tabelas preenchidas com valores aleatorios. Como cada tabela é
 //    totalmente aleatoria (logo 5-universal) e elas sao independentes, o
-//    Teorema de Thorup-Zhang garante que h e' 5-universal.
+//    Teorema de Thorup-Zhang garante que h é 5-universal.
 //
 //    Consequencia: a busca (find) custa O(1) esperado. Inclusao/remocao NAO
 //    precisam ser rapidas -- usamos "table doubling/halving" (redimensiona-
@@ -69,6 +69,10 @@ inline FiveUniversalHash g_hash;
 // ---------------------------------------------------------------------------
 //  Tabela de dispersao generica: chave uint32_t -> valor V
 //  Enderecamento aberto com sondagem linear + table doubling/halving.
+//  A sondagem linear garante que o comprimento da maior lista é
+//  O(log n / log log n) com alta probabilidade
+//  Se a gente utlizasse uma lista encadeada em vez de sondagem linear
+//  não poderíamos garantir o O(log n / log log n) com alta probabilidade  
 // ---------------------------------------------------------------------------
 template <typename V>
 struct HashTable {

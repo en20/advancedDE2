@@ -1,10 +1,10 @@
 // ============================================================================
-//  Programa principal: le um arquivo de operacoes (uma por linha) e aplica
+//  Programa principal: lê um arquivo de operacoes (uma por linha) e aplica
 //  sobre uma arvore de van Emde Boas de 32 bits, imprimindo os resultados.
 //
 //  Operacoes aceitas (conforme o enunciado):
-//      INC x   inclui x          (nada e' impresso)
-//      REM x   remove x          (nada e' impresso)
+//      INC x   inclui x          (nada é impresso)
+//      REM x   remove x          (nada é impresso)
 //      SUC x   sucessor de x     (imprime "SUC x <res>" ou "SUC x +INF")
 //      PRE x   predecessor de x  (imprime "PRE x <res>" ou "PRE x -INF")
 //      IMP     imprime o minimo e os valores dos clusters nao vazios
@@ -103,7 +103,7 @@ int main(int argc, char** argv) {
         } else if (op == "IMP") {
             imprimir(root);
         }
-        // qualquer outra coisa e' ignorada
+        // qualquer outra coisa é ignorada
     }
 
     delete root;
